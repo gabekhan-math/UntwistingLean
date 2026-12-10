@@ -1,6 +1,6 @@
 # Status
 
-Paper: Gabriel Khan, *Curve shortening flow untwists twisted curves*, `untwisting-v10.tex`.
+Paper: Gabriel Khan, *Curve shortening flow untwists twisted curves*, `untwisting-v11.tex`.
 Toolchain: Lean `v4.36.0`, Mathlib `v4.36.0`.
 
 ## Proved (no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`)
@@ -45,7 +45,8 @@ Every declaration in the tables of `README.md` was checked with `#check`, and it
 compared with `untwisting-v8.tex`. Between `untwisting-v8.tex` and `untwisting-v10.tex` the
 statements changed only in titles and notation; the rows for the labels new in v9
 (`lem:flank`, `prop:modelstatic`, `lem:norise`, `cor:modelrare`) were checked against
-`untwisting-v10.tex`. The formalisation was written against earlier drafts; the
+`untwisting-v10.tex`; `untwisting-v11.tex` reorders Section 5 but leaves every numbered statement
+unchanged. The formalisation was written against earlier drafts; the
 differences (constants, bookkeeping of the final assembly, weaker hypotheses, and the
 bookkeeping in the proof of `thm:AN`) are listed in `README.md` under "Differences from the
 paper".

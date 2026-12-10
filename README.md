@@ -2,7 +2,7 @@
 
 A Lean 4 formalisation of the main argument of
 
-> Gabriel Khan, *Curve shortening flow untwists twisted curves* (`untwisting-v10.tex`).
+> Gabriel Khan, *Curve shortening flow untwists twisted curves* (`untwisting-v11.tex`).
 
 A closed curve in ℝ³ is *twisted* if its curvature κ and torsion τ are both positive everywhere.
 The paper proves that a closed twisted curve, evolving by curve shortening flow, forms an
@@ -18,7 +18,7 @@ hypotheses about the flow, with no `sorry`. The quantitative space–time analyt
 * Paper results are cited in the comments by their `\label`, e.g. `lem:recentre`,
   `prop:noopen`, `thm:AN`. Some comments name the earlier drafts (`untwisting-v5.tex`,
   `untwisting-v6.tex`) they were written against. The labels are the same in
-  `untwisting-v10.tex`, except for the superseded route to `thm:AN` (see
+  `untwisting-v11.tex`, except for the superseded route to `thm:AN` (see
   "Unused files" below). Some comments also use terms the paper has since renamed (see
   "Notation" under "Differences from the paper"). The comments to the proof of `thm:AN` follow a working note,
   whose numbering is translated in the table "Appendix A" below.
@@ -178,7 +178,7 @@ in a file `Axioms.lean` and run `lake env lean Axioms.lean`. The workflow in
 ## Where the paper's results are
 
 All names are in the namespace `Untwisting`; files are in `UntwistingLean/`. Labels refer to
-`untwisting-v10.tex`. The Lean statements often use explicit constants where the paper writes
+`untwisting-v11.tex`. The Lean statements often use explicit constants where the paper writes
 `pp`, `C` or "for `Γ` large"; differences that are more than that are in the notes column and in
 "Differences from the paper".
 
