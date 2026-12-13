@@ -2,7 +2,7 @@
 
 A Lean 4 formalisation of the main argument of
 
-> Gabriel Khan, *Curve shortening flow untwists twisted curves* (`untwisting-v15.tex`).
+> Gabriel Khan, *Curve shortening flow untwists twisted curves* preprint (December 2026; arXiv link to follow).
 
 A closed curve in ℝ³ is *twisted* if its curvature κ and torsion τ are both positive everywhere.
 The paper proves that a closed twisted curve, evolving by curve shortening flow, forms an
@@ -16,14 +16,14 @@ hypotheses about the flow, with no `sorry`. The quantitative space–time analyt
 * 215 Lean files, about 44,500 lines. About 9,200 of them prove `thm:AN`
   (`Bern*.lean`, `Ana*.lean`).
 * Paper results are cited in the comments by their `\label`, e.g. `lem:recentre`,
-  `prop:noopen`, `thm:AN`. Some comments name the earlier drafts (`untwisting-v5.tex`,
-  `untwisting-v6.tex`) they were written against. The labels are the same in
-  `untwisting-v15.tex`, except for the superseded route to `thm:AN` (see
-  "Unused files" below) and three lemmas that v12 folds into proofs: `lem:taylor`,
-  `lem:oneflank` and `lem:leveln` (see the tables below). Versions v13–v15 of the paper
-  rewrite the exposition of Appendix C and Sections 8–9 and keep every label. Some comments also use terms the paper has since renamed (see
-  "Notation" under "Differences from the paper"). The comments to the proof of `thm:AN` follow a working note,
-  whose numbering is translated in the table "Appendix A" below.
+  `prop:noopen`, `thm:AN`; the tables below give the number each has in the paper. The
+  formalisation was written against earlier drafts, and some comments name them by file name
+  (`untwisting-v5.tex`, `untwisting-v6.tex`). The labels are those of the paper, except for
+  three lemmas that the paper folds into proofs (`lem:taylor`, `lem:oneflank`, `lem:leveln`;
+  see the tables) and the superseded route to `thm:AN` (`lem:interp`, `lem:linear`; see
+  "Unused files"). Some comments also use terms the paper has since renamed (see "Notation"
+  under "Differences from the paper"). The comments to the proof of `thm:AN` follow a working
+  note, whose numbering is translated in the table "Appendix A" below.
 
 ## The main theorem
 
@@ -179,8 +179,8 @@ in a file `Axioms.lean` and run `lake env lean Axioms.lean`. The workflow in
 
 ## Where the paper's results are
 
-All names are in the namespace `Untwisting`; files are in `UntwistingLean/`. Labels refer to
-`untwisting-v15.tex`, and each is followed by the number it has in the printed paper. The Lean statements often use explicit constants where the paper writes
+All names are in the namespace `Untwisting`; files are in `UntwistingLean/`. Each label is
+followed by the number it has in the paper. The Lean statements often use explicit constants where the paper writes
 `pp`, `C` or "for `Γ` large"; differences that are more than that are in the notes column and in
 "Differences from the paper".
 
@@ -209,7 +209,7 @@ table gives that numbering.
 | `thm:mixed` (Theorem A.6) | mixed Bernstein estimate | `Curve.CurveFlow.bernstein` (maximum principle `bern_max`) | `BernGeo3.lean`, `BernMax.lean`, `BernAbs1.lean` … `BernAbs14.lean` | Theorem 7.1 |
 | `lem:classN` (Lemma A.7) | the class `𝒩` | `Bern.InN`, `Bern.leibniz1`, `Bern.leibniz2`, `Curve.CurveFlow.XiHyp.bounds` | `BernsteinComb.lean`, `BernXi1.lean` … `BernXi6.lean` | §4.3 |
 | proof of `thm:AN` (Theorem A.3), (a)–(d) | bounds in the coordinates `(ξ, t)` | `Curve.CurveFlow.XiHyp.bounds`, `Curve.CurveFlow.XiHyp.varpi_bound`, `Curve.CurveFlow.XiHyp.psi_bound`, `Curve.CurveFlow.xiHyp_of_bernstein` | `BernXi4.lean`, `BernXi6.lean`, `BernCore3.lean`, `BernFrame1.lean` … `BernFrame5.lean` | Lemmas 4.2–4.5 |
-| proof of `thm:AN` (Theorem A.3), "Holomorphy" (`lem:taylor` before v12) | power series | `Ana.taylor_chain`, `Ana.StepD.extG_analytic`, `Ana.StepD.extG_real`, `Ana.dser` | `AnaTaylor.lean`, `AnaStepD.lean`, `AnaSeries.lean` | §5 |
+| proof of `thm:AN` (Theorem A.3), "Holomorphy" (`lem:taylor` in earlier drafts) | power series | `Ana.taylor_chain`, `Ana.StepD.extG_analytic`, `Ana.StepD.extG_real`, `Ana.dser` | `AnaTaylor.lean`, `AnaStepD.lean`, `AnaSeries.lean` | §5 |
 | `thm:AN` (Theorem A.3) | quantitative analyticity | `analyticCore_of_smoothRealisation` | `BernCore1.lean` … `BernCore6.lean` | Theorem 4.6 |
 
 ### Preliminaries and Step 1 (the entropy drop)
@@ -263,7 +263,7 @@ table gives that numbering.
 | `lem:parity` (Lemma C.5) | parity | `parity` | `Parity.lean` | |
 | `lem:modelwindow` (Lemma C.6) | no large rise, with errors | `modelwindow` | `ModelWindow.lean` | |
 | `lem:window` (Lemma C.7) | a window of small `Q_e` | `window_lemma` | `WindowLemma.lean` | `Q_e < 20d` |
-| proof of `lem:static` (Lemma C.8) (ii) (`lem:oneflank` before v12) | one side, with errors | `oneflank` | `Flank.lean` | |
+| proof of `lem:static` (Lemma C.8) (ii) (`lem:oneflank` in earlier drafts) | one side, with errors | `oneflank` | `Flank.lean` | |
 | `lem:static` (Lemma C.8) | static bounds | `II_window_static`, `flanks_window`, `core_dissipation_window`, `arc_dissipation`, `staticHyp_of_NM` | `WindowII.lean`, `WindowFlanks.lean`, `WindowCore.lean`, `WindowArc.lean`, `StaticNM.lean` | `C₃ = 8P + 4C_* + 9` |
 | `prop:noopen` (Proposition C.9) | no doubling | `NormWindow.noopen` | `WindowNoOpen.lean` | at the centre; general case through `lem:recentre` |
 | `lem:holo` (Lemma C.10) | holomorphic branches | `holo_branch`, `NormWindow.holo` | `Holo.lean`, `WindowHolo.lean` | |
@@ -278,15 +278,15 @@ table gives that numbering.
 
 | Label | Result | Lean | File | Notes |
 |---|---|---|---|---|
-| `def:levels` (Definition 8.1), `lem:level0` (Lemma D.1), `sec:levels` (§8.2) (`lem:leveln` before v12) | level windows | `LevelZero`, `levelZero_of_core`, `exists_family` | `FlowPatch.lean`, `LevelZeroCore.lean`, `FlowFamily.lean` | |
-| `cor:descend` (Lemma 8.2) | descent | `FlowPatch.descend`, `Patch.descend_bound` | `FlowPatch.lean`, `PatchDescent.lean` | a Lemma since v15 (label unchanged) |
+| `def:levels` (Definition 8.1), `lem:level0` (Lemma D.1), `sec:levels` (§8.2) (`lem:leveln` in earlier drafts) | level windows | `LevelZero`, `levelZero_of_core`, `exists_family` | `FlowPatch.lean`, `LevelZeroCore.lean`, `FlowFamily.lean` | |
+| `cor:descend` (Lemma 8.2) | descent | `FlowPatch.descend`, `Patch.descend_bound` | `FlowPatch.lean`, `PatchDescent.lean` | a lemma, despite the label |
 | `lem:space` (Lemma D.3) | descent in space | `space_descent` | `SpaceDescent.lean` | |
 | `lem:time` (Lemma D.4) | descent in time | `time_descent` | `TimeDescent.lean` | |
 | `thm:nagumo` (Theorem B.2), `lem:comb` (Lemma B.1) | time derivatives | `NormWindow.nagumo`, `nagumo_induction`, `comb_i`, `comb_ii`, `comb_iii`, `comb_iv` | `WindowNagumo.lean`, `NagumoInduction.lean`, `Comb.lean` | `lem:comb` for all `l` |
 | `def:types` (Definition 8.4), `lem:assign` (Lemma 8.5) | own level | `FlowPatch.trichotomy`, `FlowPatch.exists_not_flat` | `FlowLevels.lean` | |
 | `lem:weight` (Lemma 8.3) | weight shift | `PatchFamily.weight_shift` | `FlowTime.lean` | `7n log Γ` |
 | `lem:cells` (Lemma D.2) | cells | `deficit_transfer`, `PatchFamily.deficits_time`, `PatchFamily.Maj_integral` | `FlowCells.lean`, `FlowCells2.lean` | different cell sizes |
-| `lem:disjointarcs` (Lemma 7.3) | disjoint arcs | `disjoint_arcs` | `DisjointArcs.lean` | stated in `sec:nmarcs` since v15 |
+| `lem:disjointarcs` (Lemma 7.3) | disjoint arcs | `disjoint_arcs` | `DisjointArcs.lean` | |
 | `def:arcs` (Definition 9.1) | charging arcs, deficits | `ChargingSystem`, `FlowPatch.IsDeficit` | `Charging.lean`, `FlowCharged.lean` | |
 | `prop:charged` (Proposition 9.2) | charged minima | `FlowPatch.one_min`, `PatchFamily.Maj_integral` | `FlowOneMin.lean`, `FlowCells2.lean` | |
 | `lem:slopes` (Lemma 9.3) | total slope | `PatchChoice.slopes_time`, `PatchChoice.slopes_level` | `FlowSystem.lean` | (ii) with `192/λ³` in place of `2Â₂` |
@@ -311,12 +311,12 @@ These files are proved (no `sorry`) and built, but the main theorem does not dep
 ## Differences from the paper
 
 The formalisation was written against earlier drafts of the paper with the same mathematical
-content, and was then checked against the current version. Beyond explicit constants, the
+content, and was then checked against the paper. Beyond explicit constants, the
 differences are:
 
 * **Constants in Steps 1–3.** Recentring (`lem:recentre`) uses the factor `λ = 1/32`, because the Lean
   inverse of the arclength map is built by Newton's method on `D(0, 3/64)`; the paper uses the
-  argument principle on `D(0, 3/8)` and the factor `μ = 1/4` (written `λ` before v14). Downstream constants change accordingly (slopes
+  argument principle on `D(0, 3/8)` and the factor `μ = 1/4`. Downstream constants change accordingly (slopes
   `λ²b`, the constant `192/λ³` in `lem:slopes` (ii)). The cells of `lem:cells` are time slabs of
   length `w²T̂/8` and arclength cells of length `w/8`. The final constants are
   `P₁ = 42`, `P₂ = 16`, `P₃ = 3`, `N₀' = 198`, `N = 2000`, `C_* = 179` (`FlowNumerics.lean`).
