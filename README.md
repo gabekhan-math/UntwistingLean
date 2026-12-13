@@ -2,7 +2,7 @@
 
 A Lean 4 formalisation of the main argument of
 
-> Gabriel Khan, *Curve shortening flow untwists twisted curves* (`untwisting-v11.tex`).
+> Gabriel Khan, *Curve shortening flow untwists twisted curves* (`untwisting-v15.tex`).
 
 A closed curve in ℝ³ is *twisted* if its curvature κ and torsion τ are both positive everywhere.
 The paper proves that a closed twisted curve, evolving by curve shortening flow, forms an
@@ -18,8 +18,10 @@ hypotheses about the flow, with no `sorry`. The quantitative space–time analyt
 * Paper results are cited in the comments by their `\label`, e.g. `lem:recentre`,
   `prop:noopen`, `thm:AN`. Some comments name the earlier drafts (`untwisting-v5.tex`,
   `untwisting-v6.tex`) they were written against. The labels are the same in
-  `untwisting-v11.tex`, except for the superseded route to `thm:AN` (see
-  "Unused files" below). Some comments also use terms the paper has since renamed (see
+  `untwisting-v15.tex`, except for the superseded route to `thm:AN` (see
+  "Unused files" below) and three lemmas that v12 folds into proofs: `lem:taylor`,
+  `lem:oneflank` and `lem:leveln` (see the tables below). Versions v13–v15 of the paper
+  rewrite the exposition of Appendix C and Sections 8–9 and keep every label. Some comments also use terms the paper has since renamed (see
   "Notation" under "Differences from the paper"). The comments to the proof of `thm:AN` follow a working note,
   whose numbering is translated in the table "Appendix A" below.
 
@@ -178,7 +180,7 @@ in a file `Axioms.lean` and run `lake env lean Axioms.lean`. The workflow in
 ## Where the paper's results are
 
 All names are in the namespace `Untwisting`; files are in `UntwistingLean/`. Labels refer to
-`untwisting-v11.tex`. The Lean statements often use explicit constants where the paper writes
+`untwisting-v15.tex`, and each is followed by the number it has in the printed paper. The Lean statements often use explicit constants where the paper writes
 `pp`, `C` or "for `Γ` large"; differences that are more than that are in the notes column and in
 "Differences from the paper".
 
@@ -186,11 +188,11 @@ All names are in the namespace `Untwisting`; files are in `UntwistingLean/`. Lab
 
 | Label | Result | Lean | File | Notes |
 |---|---|---|---|---|
-| `thm:main` | the flow forms an inflection before `ω` | `false_of_smoothRealisation` | `BernCore6.lean` | the contradiction step; see "What this does and does not cover" |
-| `sec:proof` | proof of `thm:main` | `false_of_AnalyticCore`, `OmegaFlow.false_of_LevelZero`, `PatchFamily.record_g` | `LevelZeroCore.lean`, `FlowFinal.lean`, `FlowRecord.lean` | bookkeeping differs, see below |
-| `lem:tau` | τ stays positive while κ > 0 | `torsion_positive` | `MinPrinciple.lean` | for an abstract linear parabolic equation; not connected to `OmegaFlow` |
-| `thm:AN` | quantitative analyticity | `analyticCore_of_smoothRealisation`; statement `AnalyticCore` | `BernCore6.lean`, `LevelZeroCore.lean` | see the table "Appendix A" |
-| `lem:intrinsic` | intrinsic equation | `RealCore.W3ψ_real`, `RealCore.W3ν_real`, `RealCore.W3ϖ_real` | `IntrinsicReal.lean` | at real points, κ > 0 |
+| `thm:main` (Theorem 1.1) | the flow forms an inflection before `ω` | `false_of_smoothRealisation` | `BernCore6.lean` | the contradiction step; see "What this does and does not cover" |
+| `sec:proof` (§9.3) | proof of `thm:main` | `false_of_AnalyticCore`, `OmegaFlow.false_of_LevelZero`, `PatchFamily.record_g` | `LevelZeroCore.lean`, `FlowFinal.lean`, `FlowRecord.lean` | bookkeeping differs, see below |
+| `lem:tau` (Lemma 2.1) | τ stays positive while κ > 0 | `torsion_positive` | `MinPrinciple.lean` | for an abstract linear parabolic equation; not connected to `OmegaFlow` |
+| `thm:AN` (Theorem A.3) | quantitative analyticity | `analyticCore_of_smoothRealisation`; statement `AnalyticCore` | `BernCore6.lean`, `LevelZeroCore.lean` | see the table "Appendix A" |
+| `lem:intrinsic` (Lemma 2.3) | intrinsic equation | `RealCore.W3ψ_real`, `RealCore.W3ν_real`, `RealCore.W3ϖ_real` | `IntrinsicReal.lean` | at real points, κ > 0 |
 
 ### Appendix A (`sec:analytic`): interior estimates and `thm:AN`
 
@@ -200,15 +202,15 @@ table gives that numbering.
 
 | Label | Result | Lean | File | Note's numbering |
 |---|---|---|---|---|
-| `lem:evol` | evolution of `∇ⁿk` | `Curve.CurveFlow.nabt_kc`, `Curve.CurveFlow.nabt_nab`, `Curve.CurveFlow.nabt_Dk`, `Curve.CurveFlow.nabt_nab_J` | `CurveFlow.lean`, `CurveEvol.lean`, `BernCross.lean` | |
-| `thm:IE` | interior estimates | `Curve.CurveFlow.interior_estimate`, `RealisesOn.interior_estimate`, `shi_estimate` | `CurveScale.lean`, `Realisation.lean`, `ShiEstimate.lean` | not used by the main theorem (`thm:mixed` replaces it) |
-| `lem:comm`, `eq:Cab`–`eq:trade` | commutators in closed form | `Curve.CurveFlow.nab_iter`, `Curve.CurveFlow.nab_Zf`, `Curve.CurveFlow.nabt_E`, `Curve.CurveFlow.R_eq`, `Curve.CurveFlow.trade`, `Curve.CurveFlow.sig_succ`, `Curve.evol_normsq` | `BernComm2.lean` … `BernComm6.lean` | (7.2)–(7.5′) |
-| `lem:conv` | convolution inequality, row sums | `Bern.row_sum`, `Bern.conv1_l2`, `Bern.conv2_l2` | `BernsteinComb.lean` | Lemmas 4.0, 7.2 |
-| `thm:mixed` | mixed Bernstein estimate | `Curve.CurveFlow.bernstein` (maximum principle `bern_max`) | `BernGeo3.lean`, `BernMax.lean`, `BernAbs1.lean` … `BernAbs14.lean` | Theorem 7.1 |
-| `lem:classN` | the class `𝒩` | `Bern.InN`, `Bern.leibniz1`, `Bern.leibniz2`, `Curve.CurveFlow.XiHyp.bounds` | `BernsteinComb.lean`, `BernXi1.lean` … `BernXi6.lean` | §4.3 |
-| proof of `thm:AN`, (a)–(d) | bounds in the coordinates `(ξ, t)` | `Curve.CurveFlow.XiHyp.bounds`, `Curve.CurveFlow.XiHyp.varpi_bound`, `Curve.CurveFlow.XiHyp.psi_bound`, `Curve.CurveFlow.xiHyp_of_bernstein` | `BernXi4.lean`, `BernXi6.lean`, `BernCore3.lean`, `BernFrame1.lean` … `BernFrame5.lean` | Lemmas 4.2–4.5 |
-| `lem:taylor` | power series | `Ana.taylor_chain`, `Ana.StepD.extG_analytic`, `Ana.StepD.extG_real`, `Ana.dser` | `AnaTaylor.lean`, `AnaStepD.lean`, `AnaSeries.lean` | §5 |
-| `thm:AN` | quantitative analyticity | `analyticCore_of_smoothRealisation` | `BernCore1.lean` … `BernCore6.lean` | Theorem 4.6 |
+| `lem:evol` (Lemma A.1) | evolution of `∇ⁿk` | `Curve.CurveFlow.nabt_kc`, `Curve.CurveFlow.nabt_nab`, `Curve.CurveFlow.nabt_Dk`, `Curve.CurveFlow.nabt_nab_J` | `CurveFlow.lean`, `CurveEvol.lean`, `BernCross.lean` | |
+| `thm:IE` (Theorem A.2) | interior estimates | `Curve.CurveFlow.interior_estimate`, `RealisesOn.interior_estimate`, `shi_estimate` | `CurveScale.lean`, `Realisation.lean`, `ShiEstimate.lean` | not used by the main theorem (`thm:mixed` replaces it) |
+| `lem:comm` (Lemma A.4), `eq:Cab` (eq. A.5)–`eq:trade` (eq. A.9) | commutators in closed form | `Curve.CurveFlow.nab_iter`, `Curve.CurveFlow.nab_Zf`, `Curve.CurveFlow.nabt_E`, `Curve.CurveFlow.R_eq`, `Curve.CurveFlow.trade`, `Curve.CurveFlow.sig_succ`, `Curve.evol_normsq` | `BernComm2.lean` … `BernComm6.lean` | (7.2)–(7.5′) |
+| `lem:conv` (Lemma A.5) | convolution inequality, row sums | `Bern.row_sum`, `Bern.conv1_l2`, `Bern.conv2_l2` | `BernsteinComb.lean` | Lemmas 4.0, 7.2 |
+| `thm:mixed` (Theorem A.6) | mixed Bernstein estimate | `Curve.CurveFlow.bernstein` (maximum principle `bern_max`) | `BernGeo3.lean`, `BernMax.lean`, `BernAbs1.lean` … `BernAbs14.lean` | Theorem 7.1 |
+| `lem:classN` (Lemma A.7) | the class `𝒩` | `Bern.InN`, `Bern.leibniz1`, `Bern.leibniz2`, `Curve.CurveFlow.XiHyp.bounds` | `BernsteinComb.lean`, `BernXi1.lean` … `BernXi6.lean` | §4.3 |
+| proof of `thm:AN` (Theorem A.3), (a)–(d) | bounds in the coordinates `(ξ, t)` | `Curve.CurveFlow.XiHyp.bounds`, `Curve.CurveFlow.XiHyp.varpi_bound`, `Curve.CurveFlow.XiHyp.psi_bound`, `Curve.CurveFlow.xiHyp_of_bernstein` | `BernXi4.lean`, `BernXi6.lean`, `BernCore3.lean`, `BernFrame1.lean` … `BernFrame5.lean` | Lemmas 4.2–4.5 |
+| proof of `thm:AN` (Theorem A.3), "Holomorphy" (`lem:taylor` before v12) | power series | `Ana.taylor_chain`, `Ana.StepD.extG_analytic`, `Ana.StepD.extG_real`, `Ana.dser` | `AnaTaylor.lean`, `AnaStepD.lean`, `AnaSeries.lean` | §5 |
+| `thm:AN` (Theorem A.3) | quantitative analyticity | `analyticCore_of_smoothRealisation` | `BernCore1.lean` … `BernCore6.lean` | Theorem 4.6 |
 
 ### Preliminaries and Step 1 (the entropy drop)
 
@@ -219,77 +221,77 @@ table gives that numbering.
 | `F5` | `K ≥ 2π` | `OmegaFlow.Kt_ge_one` | `OmegaFlow.lean` | Lean proves and uses `K ≥ 1` |
 | `F6` | evolution of `κ²`, `|∇k|²` | `F7_rho`, `F7_P` | `ArcFlow.lean` | names refer to the old tag (F7) |
 | `F7` | record times | `OmegaFlow.IsRecord`, `OmegaFlow.exists_records` | `OmegaFlow.lean` | |
-| `prop:arc` | interior estimate on arcs | `OmegaFlow.harc`, `interior_estimate_arc` | `ArcFlow.lean`, `ArcEstimate.lean` | no length condition needed |
-| `lem:entropy` | entropy identity | `IntervalFlowE.entropy_ineq`, `entropy_integrated` | `EntropyFlow.lean`, `EntropyDerivative.lean` | |
-| `def:bump`, `lem:bumps` | point picking | `bumps` | `Bumps.lean` | |
-| `eq:doubling` | doubling time | `OmegaFlow.doubling` | `Doubling.lean` | in the form `κ² ≤ m` on `[0,t]` ⇒ `κ² ≤ 8m` on `[0, t + 1/(8m)]` |
-| `lem:persist` | persistence of total curvature | `persist` | `Persist.lean` | |
-| `cor:survive` | bumps survive | `survive`, `survive_const`, `leakage_const` | `Survive.lean`, `Constants.lean` | |
-| `prop:crossing`, `eq:band` | the crossing estimate | `crossing`, `crossing_band` | `Crossing.lean`, `CrossingBand.lean` | τ > 0 not needed |
-| `lem:record` | plateau at a record time | `record_plateau`, `plateau_const` | `RecordPlateau.lean`, `Constants.lean` | |
-| `lem:closing` | entropy drop `II - 𝒟 ≥ (1/336) log m - C` | `OmegaFlow.entropy_drop` | `OmegaFlow.lean` | |
+| `prop:arc` (Proposition 3.1) | interior estimate on arcs | `OmegaFlow.harc`, `interior_estimate_arc` | `ArcFlow.lean`, `ArcEstimate.lean` | no length condition needed |
+| `lem:entropy` (Lemma 2.4) | entropy identity | `IntervalFlowE.entropy_ineq`, `entropy_integrated` | `EntropyFlow.lean`, `EntropyDerivative.lean` | |
+| `def:bump` (Definition 3.2), `lem:bumps` (Lemma 3.3) | point picking | `bumps` | `Bumps.lean` | |
+| `eq:doubling` (eq. 3.1) | doubling time | `OmegaFlow.doubling` | `Doubling.lean` | in the form `κ² ≤ m` on `[0,t]` ⇒ `κ² ≤ 8m` on `[0, t + 1/(8m)]` |
+| `lem:persist` (Lemma 3.4) | persistence of total curvature | `persist` | `Persist.lean` | |
+| `cor:survive` (Corollary 3.5) | bumps survive | `survive`, `survive_const`, `leakage_const` | `Survive.lean`, `Constants.lean` | |
+| `prop:crossing` (Proposition 3.6), `eq:band` (eq. 3.3) | the crossing estimate | `crossing`, `crossing_band` | `Crossing.lean`, `CrossingBand.lean` | τ > 0 not needed |
+| `lem:record` (Lemma 3.7) | plateau at a record time | `record_plateau`, `plateau_const` | `RecordPlateau.lean`, `Constants.lean` | |
+| `lem:closing` (Lemma 3.8) | entropy drop `II - 𝒟 ≥ (1/336) log m - C` | `OmegaFlow.entropy_drop` | `OmegaFlow.lean` | |
 
 ### Step 2 and the model near-miss (`sec:tour`)
 
 | Label | Result | Lean | File | Notes |
 |---|---|---|---|---|
-| `def:superflat`, `lem:budget` | dissipation where κ is not super-flat | `OmegaFlow.budget`, `budget_little_o` | `FlowBudget.lean`, `Budget.lean` | |
-| `prop:model` | the model near-miss | `model_kappa`, `model_tau`, `model_dirichlet` | `ModelNearMiss.lean` | |
-| `thm:model` | the model theorem | `model_theorem`, `model_theorem_heat`, `model_theorem_b` | `ModelTheoremFull.lean`, `ModelTheoremHeat.lean`, `ModelTheorem.lean` | |
-| `lem:CS` | Cauchy–Schwarz on an interval | `cauchySchwarz_interval` | `Flank.lean` | |
-| `lem:corebound` | core bounds | `core_tau`, `core_dissipation`, `core_II` | `CoreBound.lean`, `CoreDissipation.lean`, `CoreII.lean` | |
-| `lem:flank` | one side of the core | `model_flank` | `ModelFlanks.lean` | `τ(d) ≥ 1/(4d)` and `τ(ρ) ≤ 40d/ρ²` are hypotheses; `log 160 ≤ 2 log(ρ/d)` in place of `ρ ≥ 13d` |
-| `prop:modelstatic` | no large rise, no deficit | `model_flanks`, `core_II` | `ModelFlanks.lean`, `CoreII.lean` | the end bounds `τ(±ρ) ≤ 40d/ρ²` are hypotheses, derived from `ζ_e(ρ) < 20d` inside `model_theorem_b`; `d ≤ 1/100` |
-| `lem:futuregap` | future-gap formula | `futuregap` | `FutureGap.lean` | |
-| `lem:norise` | no large rise | `modelwindow` | `ModelWindow.lean` | the case `δ = 0`, `E = 0` of `lem:modelwindow`, as used in `model_theorem_b` |
-| `lem:jensen` | Jensen's bound | `jensen_bound` | `Jensen.lean` | closed disc, `1 ≤ 𝓜` |
-| `lem:fastrare` | doublings are rare | `fastrare`, `fastrare_all` | `FastRare.lean`, `FastRareAll.lean` | time radius `ρ` (paper: `r_0`) |
-| `cor:modelrare` | deficits are rare, in the model | — | — | not formalised as stated: `fastrare_all` bounds the measure of the doubling times over all levels, and the weighted integral is formalised only in the flow (`prop:deficit`) |
+| `def:superflat` (Definition 4.1), `lem:budget` (Lemma 4.2) | dissipation where κ is not super-flat | `OmegaFlow.budget`, `budget_little_o` | `FlowBudget.lean`, `Budget.lean` | |
+| `prop:model` (Proposition 5.3) | the model near-miss | `model_kappa`, `model_tau`, `model_dirichlet` | `ModelNearMiss.lean` | |
+| `thm:model` (Theorem 5.5) | the model theorem | `model_theorem`, `model_theorem_heat`, `model_theorem_b` | `ModelTheoremFull.lean`, `ModelTheoremHeat.lean`, `ModelTheorem.lean` | |
+| `lem:CS` (Lemma 5.6) | Cauchy–Schwarz on an interval | `cauchySchwarz_interval` | `Flank.lean` | |
+| `lem:corebound` (Lemma 5.7) | core bounds | `core_tau`, `core_dissipation`, `core_II` | `CoreBound.lean`, `CoreDissipation.lean`, `CoreII.lean` | |
+| `lem:flank` (Lemma 5.8) | one side of the core | `model_flank` | `ModelFlanks.lean` | `τ(d) ≥ 1/(4d)` and `τ(ρ) ≤ 40d/ρ²` are hypotheses; `log 160 ≤ 2 log(ρ/d)` in place of `ρ ≥ 13d` |
+| `prop:modelstatic` (Proposition 5.9) | no large rise, no deficit | `model_flanks`, `core_II` | `ModelFlanks.lean`, `CoreII.lean` | the end bounds `τ(±ρ) ≤ 40d/ρ²` are hypotheses, derived from `ζ_e(ρ) < 20d` inside `model_theorem_b`; `d ≤ 1/100` |
+| `lem:futuregap` (Lemma 5.10) | future-gap formula | `futuregap` | `FutureGap.lean` | |
+| `lem:norise` (Lemma 5.11) | no large rise | `modelwindow` | `ModelWindow.lean` | the case `δ = 0`, `E = 0` of `lem:modelwindow`, as used in `model_theorem_b` |
+| `lem:jensen` (Lemma 5.12) | Jensen's bound | `jensen_bound` | `Jensen.lean` | closed disc, `1 ≤ 𝓜` |
+| `lem:fastrare` (Lemma 5.13) | doublings are rare | `fastrare`, `fastrare_all` | `FastRare.lean`, `FastRareAll.lean` | time radius `ρ` (paper: `r_0`) |
+| `cor:modelrare` (Corollary 5.14) | deficits are rare, in the model | — | — | not formalised as stated: `fastrare_all` bounds the measure of the doubling times over all levels, and the weighted integral is formalised only in the flow (`prop:deficit`) |
 
 ### Normalised windows and the Window Theorem (`sec:windows`, `app:windows`)
 
 | Label | Result | Lean | File | Notes |
 |---|---|---|---|---|
-| `def:window`, (W1)–(W4) | normalised window | `NormWindow` | `Window.lean` | |
-| `lem:scaling` | scaling | `Patch.window`, `FlowPatch.II_density` | `Scaling.lean`, `FlowScaling.lean` | |
-| `thm:windows` (a), `lem:arc` | monotone arcs | `monotone_arc`, `arcs_meet_endpoint` | `MonotoneArc.lean` | count `1 + 2Â₂/b₀` (paper: at most `4Â₂/b₀`) |
-| `thm:windows` (b) | static bounds | `II_window_static`, `core_dissipation_window`, `NormWindow.centre_arc_dissipation` | `WindowII.lean`, `WindowCore.lean`, `CentreArc.lean` | |
-| `thm:windows` (c) | deficits are rare | `NormWindow.deficit_window` | `WindowDeficit.lean` | |
-| `thm:windows` (d) | trichotomy | `finite_window`, `trichotomy_all` | `FiniteWindow.lean`, `FlowCells2.lean` | |
-| `lem:recentre` | recentring at a near-miss | `RecData.window`, `NormWindow.exists_recData`, `NormWindow.normal_form`, `RecData.pull_back` | `Recentre.lean` … `Recentre8.lean` | `λ = 1/32` (paper: `1/4`) |
-| `lem:lin` | linearisation, (NM₀) | `NormWindow.lin`, `NormWindow.min_persist`, `NormWindow.gap_full` | `WindowLin.lean`, `WindowMin.lean`, `WindowGap.lean` | at the centre of a window |
-| `lem:parity` | parity | `parity` | `Parity.lean` | |
-| `lem:modelwindow` | no large rise, with errors | `modelwindow` | `ModelWindow.lean` | |
-| `lem:window` | a window of small `Q_e` | `window_lemma` | `WindowLemma.lean` | `Q_e < 20d` |
-| `lem:oneflank` | one side, with errors | `oneflank` | `Flank.lean` | |
-| `lem:static` | static bounds | `II_window_static`, `flanks_window`, `core_dissipation_window`, `arc_dissipation`, `staticHyp_of_NM` | `WindowII.lean`, `WindowFlanks.lean`, `WindowCore.lean`, `WindowArc.lean`, `StaticNM.lean` | `C₃ = 8P + 4C_* + 9` |
-| `prop:noopen` | no doubling | `NormWindow.noopen` | `WindowNoOpen.lean` | at the centre; general case through `lem:recentre` |
-| `lem:holo` | holomorphic branches | `holo_branch`, `NormWindow.holo` | `Holo.lean`, `WindowHolo.lean` | |
-| `prop:deficit` | deficits are rare | `NormWindow.deficit_window`, `NormWindow.deficit_integral`, `RecData.deficit_NM` | `WindowDeficit.lean`, `DeficitIntegral.lean`, `DeficitNM.lean` | |
-| `lem:hermite` | heat polynomials | `heatPoly_eq_hermite`, `heatPoly_neg_eq_zero_iff`, `heatPoly_pos_eq_zero_iff` | `Hermite.lean` | |
-| `lem:heatpoly` | heat-polynomial approximation | `NormWindow.heatpoly2`, `NormWindow.heatpoly3` | `HeatPolyWindow.lean` | `k ∈ {2, 3}` |
-| `lem:zeros` | zeros near a cluster | `k_zeros`, `one_zero_near'` | `ZeroCount.lean`, `HermiteZeros.lean` | |
-| `lem:horiz`, `eq:twist` | zeros stay off the axis | `horiz` | `Horiz.lean` | |
-| `thm:finite` | twisted clusters cannot form | `no_twisted_cluster`, `finite_window` | `NoCluster.lean`, `FiniteWindow.lean` | fixed scale in place of `r_c` |
+| `def:window` (Definition 7.1), (W1)–(W4) | normalised window | `NormWindow` | `Window.lean` | |
+| `lem:scaling` (Lemma 7.2) | scaling | `Patch.window`, `FlowPatch.II_density` | `Scaling.lean`, `FlowScaling.lean` | |
+| `thm:windows` (Theorem 7.4) (a), `lem:arc` (Lemma C.2) | monotone arcs | `monotone_arc`, `arcs_meet_endpoint` | `MonotoneArc.lean` | count `1 + 2Â₂/b₀` (paper: at most `4Â₂/b₀`) |
+| `thm:windows` (Theorem 7.4) (b) | static bounds | `II_window_static`, `core_dissipation_window`, `NormWindow.centre_arc_dissipation` | `WindowII.lean`, `WindowCore.lean`, `CentreArc.lean` | |
+| `thm:windows` (Theorem 7.4) (c) | deficits are rare | `NormWindow.deficit_window` | `WindowDeficit.lean` | |
+| `thm:windows` (Theorem 7.4) (d) | trichotomy | `finite_window`, `trichotomy_all` | `FiniteWindow.lean`, `FlowCells2.lean` | |
+| `lem:recentre` (Lemma C.3) | recentring at a near-miss | `RecData.window`, `NormWindow.exists_recData`, `NormWindow.normal_form`, `RecData.pull_back` | `Recentre.lean` … `Recentre8.lean` | `λ = 1/32` (paper: `1/4`) |
+| `lem:lin` (Lemma C.4) | linearisation, (NM₀) | `NormWindow.lin`, `NormWindow.min_persist`, `NormWindow.gap_full` | `WindowLin.lean`, `WindowMin.lean`, `WindowGap.lean` | at the centre of a window |
+| `lem:parity` (Lemma C.5) | parity | `parity` | `Parity.lean` | |
+| `lem:modelwindow` (Lemma C.6) | no large rise, with errors | `modelwindow` | `ModelWindow.lean` | |
+| `lem:window` (Lemma C.7) | a window of small `Q_e` | `window_lemma` | `WindowLemma.lean` | `Q_e < 20d` |
+| proof of `lem:static` (Lemma C.8) (ii) (`lem:oneflank` before v12) | one side, with errors | `oneflank` | `Flank.lean` | |
+| `lem:static` (Lemma C.8) | static bounds | `II_window_static`, `flanks_window`, `core_dissipation_window`, `arc_dissipation`, `staticHyp_of_NM` | `WindowII.lean`, `WindowFlanks.lean`, `WindowCore.lean`, `WindowArc.lean`, `StaticNM.lean` | `C₃ = 8P + 4C_* + 9` |
+| `prop:noopen` (Proposition C.9) | no doubling | `NormWindow.noopen` | `WindowNoOpen.lean` | at the centre; general case through `lem:recentre` |
+| `lem:holo` (Lemma C.10) | holomorphic branches | `holo_branch`, `NormWindow.holo` | `Holo.lean`, `WindowHolo.lean` | |
+| `prop:deficit` (Proposition C.11) | deficits are rare | `NormWindow.deficit_window`, `NormWindow.deficit_integral`, `RecData.deficit_NM` | `WindowDeficit.lean`, `DeficitIntegral.lean`, `DeficitNM.lean` | |
+| `lem:hermite` (Lemma C.12) | heat polynomials | `heatPoly_eq_hermite`, `heatPoly_neg_eq_zero_iff`, `heatPoly_pos_eq_zero_iff` | `Hermite.lean` | |
+| `lem:heatpoly` (Lemma C.13) | heat-polynomial approximation | `NormWindow.heatpoly2`, `NormWindow.heatpoly3` | `HeatPolyWindow.lean` | `k ∈ {2, 3}` |
+| `lem:zeros` (Lemma C.14) | zeros near a cluster | `k_zeros`, `one_zero_near'` | `ZeroCount.lean`, `HermiteZeros.lean` | |
+| `lem:horiz` (Lemma C.15), `eq:twist` (eq. C.3) | zeros stay off the axis | `horiz` | `Horiz.lean` | |
+| `thm:finite` (Theorem C.16) | twisted clusters cannot form | `no_twisted_cluster`, `finite_window` | `NoCluster.lean`, `FiniteWindow.lean` | fixed scale in place of `r_c` |
 
 ### The descent and the accounting (`sec:descent`, `sec:accounting`, `app:levels`, `app:nagumo`)
 
 | Label | Result | Lean | File | Notes |
 |---|---|---|---|---|
-| `def:levels`, `lem:level0`, `lem:leveln` | level windows | `LevelZero`, `levelZero_of_core`, `exists_family` | `FlowPatch.lean`, `LevelZeroCore.lean`, `FlowFamily.lean` | |
-| `cor:descend` | descent | `FlowPatch.descend`, `Patch.descend_bound` | `FlowPatch.lean`, `PatchDescent.lean` | |
-| `lem:space` | descent in space | `space_descent` | `SpaceDescent.lean` | |
-| `lem:time` | descent in time | `time_descent` | `TimeDescent.lean` | |
-| `thm:nagumo`, `lem:comb` | time derivatives | `NormWindow.nagumo`, `nagumo_induction`, `comb_i`, `comb_ii`, `comb_iii`, `comb_iv` | `WindowNagumo.lean`, `NagumoInduction.lean`, `Comb.lean` | `lem:comb` for all `l` |
-| `def:types`, `lem:assign` | own level | `FlowPatch.trichotomy`, `FlowPatch.exists_not_flat` | `FlowLevels.lean` | |
-| `lem:weight` | weight shift | `PatchFamily.weight_shift` | `FlowTime.lean` | `7n log Γ` |
-| `lem:cells` | cells | `deficit_transfer`, `PatchFamily.deficits_time`, `PatchFamily.Maj_integral` | `FlowCells.lean`, `FlowCells2.lean` | different cell sizes |
-| `lem:disjointarcs` | disjoint arcs | `disjoint_arcs` | `DisjointArcs.lean` | |
-| `def:arcs` | charging arcs, deficits | `ChargingSystem`, `FlowPatch.IsDeficit` | `Charging.lean`, `FlowCharged.lean` | |
-| `prop:charged` | charged minima | `FlowPatch.one_min`, `PatchFamily.Maj_integral` | `FlowOneMin.lean`, `FlowCells2.lean` | |
-| `lem:slopes` | total slope | `PatchChoice.slopes_time`, `PatchChoice.slopes_level` | `FlowSystem.lean` | (ii) with `192/λ³` in place of `2Â₂` |
-| `lem:hyst` | leftover points are deep | `PatchChoice.hyst` | `FlowHyst.lean` | |
-| `lem:leftover` | leftover points are cheap | `PatchChoice.leftover_time` | `FlowHyst.lean` | pointwise in time |
+| `def:levels` (Definition 8.1), `lem:level0` (Lemma D.1), `sec:levels` (§8.2) (`lem:leveln` before v12) | level windows | `LevelZero`, `levelZero_of_core`, `exists_family` | `FlowPatch.lean`, `LevelZeroCore.lean`, `FlowFamily.lean` | |
+| `cor:descend` (Lemma 8.2) | descent | `FlowPatch.descend`, `Patch.descend_bound` | `FlowPatch.lean`, `PatchDescent.lean` | a Lemma since v15 (label unchanged) |
+| `lem:space` (Lemma D.3) | descent in space | `space_descent` | `SpaceDescent.lean` | |
+| `lem:time` (Lemma D.4) | descent in time | `time_descent` | `TimeDescent.lean` | |
+| `thm:nagumo` (Theorem B.2), `lem:comb` (Lemma B.1) | time derivatives | `NormWindow.nagumo`, `nagumo_induction`, `comb_i`, `comb_ii`, `comb_iii`, `comb_iv` | `WindowNagumo.lean`, `NagumoInduction.lean`, `Comb.lean` | `lem:comb` for all `l` |
+| `def:types` (Definition 8.4), `lem:assign` (Lemma 8.5) | own level | `FlowPatch.trichotomy`, `FlowPatch.exists_not_flat` | `FlowLevels.lean` | |
+| `lem:weight` (Lemma 8.3) | weight shift | `PatchFamily.weight_shift` | `FlowTime.lean` | `7n log Γ` |
+| `lem:cells` (Lemma D.2) | cells | `deficit_transfer`, `PatchFamily.deficits_time`, `PatchFamily.Maj_integral` | `FlowCells.lean`, `FlowCells2.lean` | different cell sizes |
+| `lem:disjointarcs` (Lemma 7.3) | disjoint arcs | `disjoint_arcs` | `DisjointArcs.lean` | stated in `sec:nmarcs` since v15 |
+| `def:arcs` (Definition 9.1) | charging arcs, deficits | `ChargingSystem`, `FlowPatch.IsDeficit` | `Charging.lean`, `FlowCharged.lean` | |
+| `prop:charged` (Proposition 9.2) | charged minima | `FlowPatch.one_min`, `PatchFamily.Maj_integral` | `FlowOneMin.lean`, `FlowCells2.lean` | |
+| `lem:slopes` (Lemma 9.3) | total slope | `PatchChoice.slopes_time`, `PatchChoice.slopes_level` | `FlowSystem.lean` | (ii) with `192/λ³` in place of `2Â₂` |
+| `lem:hyst` (Lemma 9.4) | leftover points are deep | `PatchChoice.hyst` | `FlowHyst.lean` | |
+| `lem:leftover` (Lemma 9.5) | leftover points are cheap | `PatchChoice.leftover_time` | `FlowHyst.lean` | pointwise in time |
 
 ### Unused files
 
@@ -312,15 +314,15 @@ The formalisation was written against earlier drafts of the paper with the same 
 content, and was then checked against the current version. Beyond explicit constants, the
 differences are:
 
-* **Constants in Steps 1–3.** Recentring (`lem:recentre`) uses `λ = 1/32`, because the Lean
+* **Constants in Steps 1–3.** Recentring (`lem:recentre`) uses the factor `λ = 1/32`, because the Lean
   inverse of the arclength map is built by Newton's method on `D(0, 3/64)`; the paper uses the
-  argument principle on `D(0, 3/8)` and `λ = 1/4`. Downstream constants change accordingly (slopes
+  argument principle on `D(0, 3/8)` and the factor `μ = 1/4` (written `λ` before v14). Downstream constants change accordingly (slopes
   `λ²b`, the constant `192/λ³` in `lem:slopes` (ii)). The cells of `lem:cells` are time slabs of
   length `w²T̂/8` and arclength cells of length `w/8`. The final constants are
   `P₁ = 42`, `P₂ = 16`, `P₃ = 3`, `N₀' = 198`, `N = 2000`, `C_* = 179` (`FlowNumerics.lean`).
 * **Final bookkeeping.** In place of letting `r_θ → ω`, the proof fixes one late time `T` after
   which the total curvature drops by less than a small constant; before `T` there are no
-  super-flat points along the chosen record times. The deep-level threshold is `n₁ = 6`.
+  super-flat points along the chosen record times. Charged minima count as deep from level `6` on (the paper uses level `3`).
   `thm:finite` uses a fixed scale instead of the cluster radius.
 * **Weaker hypotheses.** `prop:arc` needs no length condition, `prop:crossing` does not use
   τ > 0, and (F5) is used only in the form `K ≥ 1`.
@@ -330,7 +332,7 @@ differences are:
     `OmegaFlow`. The paper uses the Bishop frame and does not need κ > 0. The two give the same
     `ψ` in the gauge `ϖ(x₀, ·) = 0`.
   * *Recursions in place of closed formulas.* The coefficients `ς_m` come from the recursion
-    `ς_{m+1} = -Σ C(m,j) ∂_t^j ρ ς_{m-j}` (`sig_succ`) instead of the exponential formula
+    `ς_{m+1} = -Σ C(m,j) ∂_t^j ρ ς_{m-j}` (`sig_succ`) instead of the Bell-polynomial formula
     `eq:varsigma`. In the proof of `thm:AN`, (a) uses a recursion in the spatial order instead of
     Faà di Bruno's formula, (b) uses `log N` with `∂_t log N = -ρ` instead of
     `lem:classN` (ii), and (d) uses a recursion for `∂_t^b ψ` instead of the factor `e^{iW}`.
@@ -345,7 +347,7 @@ differences are:
   `thm:finite`). They follow the step structure of an earlier draft; the paper now writes these
   proofs as prose, in the same order.
 * **Notation.** A few comments use older names for symbols that the paper has since renamed:
-  the horizon `H₂` (now `𝔥`), the total slope `B_n` (now `S_n`), `Â` (now `Â₂`), the window
+  the horizon `H₂` (now `𝔥`), the recentring factor `λ` (now `μ`), the total slope `B_n` (now `S_n`), `Â` (now `Â₂`), the window
   kernel `k` and error `E` of `lem:modelwindow` (now `𝒦` and `ℰ`), and the time radius `ρ` of
   `lem:fastrare` (now `r_0`). They also use older terms: a "fast opening" is now a *doubling* of
   the gap, a "flank" is now a *side* of the core, and an "up-crossing" is an *upcrossing*.

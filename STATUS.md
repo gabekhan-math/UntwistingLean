@@ -1,6 +1,6 @@
 # Status
 
-Paper: Gabriel Khan, *Curve shortening flow untwists twisted curves*, `untwisting-v11.tex`.
+Paper: Gabriel Khan, *Curve shortening flow untwists twisted curves*, `untwisting-v15.tex`.
 Toolchain: Lean `v4.36.0`, Mathlib `v4.36.0`.
 
 ## Proved (no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`)
@@ -10,7 +10,8 @@ Toolchain: Lean `v4.36.0`, Mathlib `v4.36.0`.
   contradiction step of the proof of `thm:main` (§`sec:proof`). It is the composition of
   * `Untwisting.analyticCore_of_smoothRealisation`: `thm:AN`, the quantitative space–time
     analyticity of the flow, by the factorial Bernstein estimates of Appendix `sec:analytic`
-    (`lem:comm`, `lem:conv`, `thm:mixed`, `lem:classN`, `lem:taylor`);
+    (`lem:comm`, `lem:conv`, `thm:mixed`, `lem:classN`, and the power series step of the
+    proof of `thm:AN`);
   * `Untwisting.false_of_AnalyticCore`: Steps 1–3 of the paper, given the statement of `thm:AN`:
     the entropy drop (`lem:closing`), the reduction to super-flat points (`lem:budget`), the
     near-miss theory and the Window Theorem (`thm:windows`), the descent (`cor:descend`), the
@@ -46,7 +47,18 @@ compared with `untwisting-v8.tex`. Between `untwisting-v8.tex` and `untwisting-v
 statements changed only in titles and notation; the rows for the labels new in v9
 (`lem:flank`, `prop:modelstatic`, `lem:norise`, `cor:modelrare`) were checked against
 `untwisting-v10.tex`; `untwisting-v11.tex` reorders Section 5 but leaves every numbered statement
-unchanged. The formalisation was written against earlier drafts; the
+unchanged. `untwisting-v12.tex` shortens proofs and folds three lemmas into the proofs that
+use them (`lem:taylor`, `lem:oneflank`, `lem:leveln`); the other statements are unchanged up to
+notation, except that the doubled-core bound appears only in `lem:static` (iii).
+`untwisting-v13.tex`–`untwisting-v15.tex` rewrite the exposition of Appendix C and
+Sections 8–9 without changing any label, and were not re-compared line by line with the Lean
+statements. The statement-level changes are small: `lem:arc` (d) corrects two typos;
+`lem:lin` no longer defines `C_*` (now `C_* = P + C₀`, fixed in `sec:nmarcs`); `thm:finite`
+says that `Γ₀` depends only on the hierarchy; `def:levels` defines the time radii `T_n`
+directly (the old minimum was never active); the hierarchy of `sec:ownlevel` assumes only
+`P₃ ≥ J` and `N₀' ≥ 4P₁ + C`, which the Lean constants satisfy; `lem:hyst` drops a middle
+claim that nothing cited; `lem:disjointarcs` moved to `sec:nmarcs`; and `cor:descend` is now
+called a Lemma. The formalisation was written against earlier drafts; the
 differences (constants, bookkeeping of the final assembly, weaker hypotheses, and the
 bookkeeping in the proof of `thm:AN`) are listed in `README.md` under "Differences from the
 paper".
