@@ -51,14 +51,30 @@ unchanged. `untwisting-v12.tex` shortens proofs and folds three lemmas into the 
 use them (`lem:taylor`, `lem:oneflank`, `lem:leveln`); the other statements are unchanged up to
 notation, except that the doubled-core bound appears only in `lem:static` (iii).
 `untwisting-v13.tex`–`untwisting-v15.tex` rewrite the exposition of Appendix C and
-Sections 8–9 without changing any label, and were not re-compared line by line with the Lean
-statements. The statement-level changes are small: `lem:arc` (d) corrects two typos;
-`lem:lin` no longer defines `C_*` (now `C_* = P + C₀`, fixed in `sec:nmarcs`); `thm:finite`
-says that `Γ₀` depends only on the hierarchy; `def:levels` defines the time radii `T_n`
-directly (the old minimum was never active); the hierarchy of `sec:ownlevel` assumes only
-`P₃ ≥ J` and `N₀' ≥ 4P₁ + C`, which the Lean constants satisfy; `lem:hyst` drops a middle
-claim that nothing cited; `lem:disjointarcs` moved to `sec:nmarcs`; and `cor:descend` is now
-called a Lemma. The formalisation was written against earlier drafts; the
+Sections 8–9 without changing any label. Every numbered statement that changed between v12 and
+v15 was compared with its Lean version (December 2026); all are equivalent to, or weaker than,
+what Lean proves:
+
+* `def:levels` now defines the time radii directly, `T_n = T̂_n w_n²` with `T̂_0 = 1` and
+  `T̂_n = 1/(100J log Γ)`; this is exactly `TL` in `FlowCells2.lean` (the minimum in the old
+  definition was never active).
+* `thm:finite` takes the hierarchy of `sec:windowthm` (`P₁ ≥ 2P₂ + C`, `P₂ ≥ 2P₃ + C`,
+  `N₀' ≥ 4P₂ + C`) with `Γ₀` depending only on it: `finite_window`, with `C = 10`.
+  The extra conditions of `sec:ownlevel`, `P₃ ≥ J` and `N₀' ≥ 4P₁ + C`, hold for the Lean
+  constants `P₁ = 42`, `P₂ = 16`, `P₃ = 3`, `N₀' = 198`.
+* `lem:arc` (d) now reads `|q - q'| ≥ ℓ_q + ℓ_{q'}`, which is `arcs_meet_endpoint`.
+* `lem:lin` no longer defines the horizon exponent; `sec:nmarcs` sets `C_* = P + C₀`. Lean
+  uses `C_* = 179 = P₁ + 137`.
+* `lem:hyst` drops a middle claim that nothing cited; its first claim is `PatchChoice.hyst`.
+  The consequence `m ≥ n_*` is not stated separately: `leftover_time` uses the bound on `κ`
+  directly.
+* `lem:recentre` writes `μ` for `λ` and `s⁻¹` for `Ξ`, and no longer records the derivative of
+  the phase; `lem:static` drops a redundant "(NM), or more generally"; `lem:holo`,
+  `lem:modelwindow`, `lem:zeros` and `lem:horiz` change only layout or notation; `lem:hermite`
+  adds examples (`h₁ = -1, -√3`), which are illustrative and not formalised.
+* `def:types` no longer defines "super-flat at level m" (it moved, unchanged, to
+  `sec:arcs9`); `def:arcs` adds two explanatory sentences; `lem:disjointarcs` moved to
+  `sec:nmarcs`; `cor:descend` is now called a Lemma. The formalisation was written against earlier drafts; the
 differences (constants, bookkeeping of the final assembly, weaker hypotheses, and the
 bookkeeping in the proof of `thm:AN`) are listed in `README.md` under "Differences from the
 paper".

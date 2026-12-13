@@ -258,7 +258,7 @@ table gives that numbering.
 | `thm:windows` (Theorem 7.4) (b) | static bounds | `II_window_static`, `core_dissipation_window`, `NormWindow.centre_arc_dissipation` | `WindowII.lean`, `WindowCore.lean`, `CentreArc.lean` | |
 | `thm:windows` (Theorem 7.4) (c) | deficits are rare | `NormWindow.deficit_window` | `WindowDeficit.lean` | |
 | `thm:windows` (Theorem 7.4) (d) | trichotomy | `finite_window`, `trichotomy_all` | `FiniteWindow.lean`, `FlowCells2.lean` | |
-| `lem:recentre` (Lemma C.3) | recentring at a near-miss | `RecData.window`, `NormWindow.exists_recData`, `NormWindow.normal_form`, `RecData.pull_back` | `Recentre.lean` … `Recentre8.lean` | `λ = 1/32` (paper: `1/4`) |
+| `lem:recentre` (Lemma C.3) | recentring at a near-miss | `RecData.window`, `NormWindow.exists_recData`, `NormWindow.normal_form`, `RecData.pull_back` | `Recentre.lean` … `Recentre8.lean` | `λ = 1/32` (paper: `μ = 1/4`) |
 | `lem:lin` (Lemma C.4) | linearisation, (NM₀) | `NormWindow.lin`, `NormWindow.min_persist`, `NormWindow.gap_full` | `WindowLin.lean`, `WindowMin.lean`, `WindowGap.lean` | at the centre of a window |
 | `lem:parity` (Lemma C.5) | parity | `parity` | `Parity.lean` | |
 | `lem:modelwindow` (Lemma C.6) | no large rise, with errors | `modelwindow` | `ModelWindow.lean` | |
@@ -290,7 +290,7 @@ table gives that numbering.
 | `def:arcs` (Definition 9.1) | charging arcs, deficits | `ChargingSystem`, `FlowPatch.IsDeficit` | `Charging.lean`, `FlowCharged.lean` | |
 | `prop:charged` (Proposition 9.2) | charged minima | `FlowPatch.one_min`, `PatchFamily.Maj_integral` | `FlowOneMin.lean`, `FlowCells2.lean` | |
 | `lem:slopes` (Lemma 9.3) | total slope | `PatchChoice.slopes_time`, `PatchChoice.slopes_level` | `FlowSystem.lean` | (ii) with `192/λ³` in place of `2Â₂` |
-| `lem:hyst` (Lemma 9.4) | leftover points are deep | `PatchChoice.hyst` | `FlowHyst.lean` | |
+| `lem:hyst` (Lemma 9.4) | leftover points are deep | `PatchChoice.hyst` | `FlowHyst.lean` | the bound on `κ`; `leftover_time` uses it directly instead of `m ≥ n_*` |
 | `lem:leftover` (Lemma 9.5) | leftover points are cheap | `PatchChoice.leftover_time` | `FlowHyst.lean` | pointwise in time |
 
 ### Unused files
