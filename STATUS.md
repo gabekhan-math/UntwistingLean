@@ -33,17 +33,17 @@ Toolchain: Lean `v4.36.0`, Mathlib `v4.36.0`.
 
 Both are stated in full in `README.md`.
 
-## Not formalised
+## Not formalized
 
 * The derivation of the `OmegaFlow` fields from a smooth curve `γ : S¹ × [0, ω) → ℝ³`. Some
-  fields (the unit tangent and (F1)) are derived from a realisation on each window; the others,
+  fields (the unit tangent and (F1)) are derived from a realization on each window; the others,
   such as (F2) and the closing condition, are not.
 * The last step of `thm:main`: that the first failure of twistedness is an inflection
   (`lem:tau` applied to the flow, and the supremum argument).
 
 ## Checked against the paper
 
-Every declaration in the tables of `README.md` was checked with `#check`. The formalisation was
+Every declaration in the tables of `README.md` was checked with `#check`. The formalization was
 written against earlier drafts of the paper; its statements were compared with each draft as the
 paper changed, and finally with the paper itself (December 2026). Every result of the paper
 listed in the tables is equivalent to, or weaker than, its Lean version, up to explicit
@@ -60,4 +60,4 @@ the correspondence is not word for word:
 * The horizon exponent is `C_* = P + C₀` (`sec:nmarcs`); Lean uses `C_* = 179 = P₁ + 137`.
 * `lem:hyst`: its first claim is `PatchChoice.hyst`. The consequence `m ≥ n_*` is not stated
   separately; `leftover_time` uses the bound on `κ` directly.
-* The examples in `lem:hermite` (`h₁ = -1`, `-√3`) are illustrative and not formalised.
+* The examples in `lem:hermite` (`h₁ = -1`, `-√3`) are illustrative and not formalized.

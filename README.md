@@ -1,6 +1,6 @@
 # UntwistingLean
 
-A Lean 4 formalisation of the main argument of
+A Lean 4 formalization of the main argument of
 
 > Gabriel Khan, *Curve shortening flow untwists twisted curves* preprint (December 2026; arXiv link to follow).
 
@@ -17,7 +17,7 @@ hypotheses about the flow, with no `sorry`. The quantitative space–time analyt
   (`Bern*.lean`, `Ana*.lean`).
 * Paper results are cited in the comments by their `\label`, e.g. `lem:recentre`,
   `prop:noopen`, `thm:AN`; the tables below give the number each has in the paper. The
-  formalisation was written against earlier drafts, and some comments name them by file name
+  formalization was written against earlier drafts, and some comments name them by file name
   (`untwisting-v5.tex`, `untwisting-v6.tex`). The labels are those of the paper, except for
   three lemmas that the paper folds into proofs (`lem:taylor`, `lem:oneflank`, `lem:leveln`;
   see the tables) and the superseded route to `thm:AN` (`lem:interp`, `lem:linear`; see
@@ -120,7 +120,7 @@ speed `ν`, curvature `|k|`, twist density `κ²τ = ⟨T × k, ∇k⟩` and uni
 `Φ` there. A single smooth `γ` on `ℝ × [0, ω)` is not used, because the curvature blows up at `ω`.
 
 The two hypotheses overlap but neither contains the other. On a window, the unit-tangent fields
-and (F1) of `OmegaFlow` follow from a realisation (`RealisesOn.Tg_norm`, `RealisesOn.Tgs_norm`,
+and (F1) of `OmegaFlow` follow from a realization (`RealisesOn.Tg_norm`, `RealisesOn.Tgs_norm`,
 `RealisesOn.nu_deriv`); the other fields, such as (F2) and the closing condition, are not derived
 from it.
 
@@ -246,26 +246,26 @@ table gives that numbering.
 | `lem:norise` (Lemma 5.11) | no large rise | `modelwindow` | `ModelWindow.lean` | the case `δ = 0`, `E = 0` of `lem:modelwindow`, as used in `model_theorem_b` |
 | `lem:jensen` (Lemma 5.12) | Jensen's bound | `jensen_bound` | `Jensen.lean` | closed disc, `1 ≤ 𝓜` |
 | `lem:fastrare` (Lemma 5.13) | doublings are rare | `fastrare`, `fastrare_all` | `FastRare.lean`, `FastRareAll.lean` | time radius `ρ` (paper: `r_0`) |
-| `cor:modelrare` (Corollary 5.14) | deficits are rare, in the model | — | — | not formalised as stated: `fastrare_all` bounds the measure of the doubling times over all levels, and the weighted integral is formalised only in the flow (`prop:deficit`) |
+| `cor:modelrare` (Corollary 5.14) | deficits are rare, in the model | — | — | not formalized as stated: `fastrare_all` bounds the measure of the doubling times over all levels, and the weighted integral is formalized only in the flow (`prop:deficit`) |
 
-### Normalised windows and the Window Theorem (`sec:windows`, `app:windows`)
+### Normalized windows and the Window Theorem (`sec:windows`, `app:windows`)
 
 | Label | Result | Lean | File | Notes |
 |---|---|---|---|---|
-| `def:window` (Definition 7.1), (W1)–(W4) | normalised window | `NormWindow` | `Window.lean` | |
+| `def:window` (Definition 7.1), (W1)–(W4) | normalized window | `NormWindow` | `Window.lean` | |
 | `lem:scaling` (Lemma 7.2) | scaling | `Patch.window`, `FlowPatch.II_density` | `Scaling.lean`, `FlowScaling.lean` | |
 | `thm:windows` (Theorem 7.4) (a), `lem:arc` (Lemma C.2) | monotone arcs | `monotone_arc`, `arcs_meet_endpoint` | `MonotoneArc.lean` | count `1 + 2Â₂/b₀` (paper: at most `4Â₂/b₀`) |
 | `thm:windows` (Theorem 7.4) (b) | static bounds | `II_window_static`, `core_dissipation_window`, `NormWindow.centre_arc_dissipation` | `WindowII.lean`, `WindowCore.lean`, `CentreArc.lean` | |
 | `thm:windows` (Theorem 7.4) (c) | deficits are rare | `NormWindow.deficit_window` | `WindowDeficit.lean` | |
 | `thm:windows` (Theorem 7.4) (d) | trichotomy | `finite_window`, `trichotomy_all` | `FiniteWindow.lean`, `FlowCells2.lean` | |
-| `lem:recentre` (Lemma C.3) | recentring at a near-miss | `RecData.window`, `NormWindow.exists_recData`, `NormWindow.normal_form`, `RecData.pull_back` | `Recentre.lean` … `Recentre8.lean` | `λ = 1/32` (paper: `μ = 1/4`) |
-| `lem:lin` (Lemma C.4) | linearisation, (NM₀) | `NormWindow.lin`, `NormWindow.min_persist`, `NormWindow.gap_full` | `WindowLin.lean`, `WindowMin.lean`, `WindowGap.lean` | at the centre of a window |
+| `lem:recentre` (Lemma C.3) | recentering at a near-miss | `RecData.window`, `NormWindow.exists_recData`, `NormWindow.normal_form`, `RecData.pull_back` | `Recentre.lean` … `Recentre8.lean` | `λ = 1/32` (paper: `μ = 1/4`) |
+| `lem:lin` (Lemma C.4) | linearization, (NM₀) | `NormWindow.lin`, `NormWindow.min_persist`, `NormWindow.gap_full` | `WindowLin.lean`, `WindowMin.lean`, `WindowGap.lean` | at the center of a window |
 | `lem:parity` (Lemma C.5) | parity | `parity` | `Parity.lean` | |
 | `lem:modelwindow` (Lemma C.6) | no large rise, with errors | `modelwindow` | `ModelWindow.lean` | |
 | `lem:window` (Lemma C.7) | a window of small `Q_e` | `window_lemma` | `WindowLemma.lean` | `Q_e < 20d` |
 | proof of `lem:static` (Lemma C.8) (ii) (`lem:oneflank` in earlier drafts) | one side, with errors | `oneflank` | `Flank.lean` | |
 | `lem:static` (Lemma C.8) | static bounds | `II_window_static`, `flanks_window`, `core_dissipation_window`, `arc_dissipation`, `staticHyp_of_NM` | `WindowII.lean`, `WindowFlanks.lean`, `WindowCore.lean`, `WindowArc.lean`, `StaticNM.lean` | `C₃ = 8P + 4C_* + 9` |
-| `prop:noopen` (Proposition C.9) | no doubling | `NormWindow.noopen` | `WindowNoOpen.lean` | at the centre; general case through `lem:recentre` |
+| `prop:noopen` (Proposition C.9) | no doubling | `NormWindow.noopen` | `WindowNoOpen.lean` | at the center; general case through `lem:recentre` |
 | `lem:holo` (Lemma C.10) | holomorphic branches | `holo_branch`, `NormWindow.holo` | `Holo.lean`, `WindowHolo.lean` | |
 | `prop:deficit` (Proposition C.11) | deficits are rare | `NormWindow.deficit_window`, `NormWindow.deficit_integral`, `RecData.deficit_NM` | `WindowDeficit.lean`, `DeficitIntegral.lean`, `DeficitNM.lean` | |
 | `lem:hermite` (Lemma C.12) | heat polynomials | `heatPoly_eq_hermite`, `heatPoly_neg_eq_zero_iff`, `heatPoly_pos_eq_zero_iff` | `Hermite.lean` | |
@@ -303,18 +303,18 @@ These files are proved (no `sorry`) and built, but the main theorem does not dep
 * `Interp.lean`, `Landau.lean`, `ParabolicHolder.lean`, `Schauder.lean`: the start of an earlier
   route to `thm:AN` through the Schauder theory of the parabolic Cauchy problem (`lem:interp`,
   `lem:linear` in earlier drafts). `Schauder.lean` only states Krylov's theorem as a `Prop`,
-  `Parabolic.KrylovSchauder`, which is never assumed. The paper and the formalisation now use the
+  `Parabolic.KrylovSchauder`, which is never assumed. The paper and the formalization now use the
   Bernstein route instead.
 * `thm:IE` (`Curve.CurveFlow.interior_estimate`, `shi_estimate`, `RealisesOn.interior_estimate`)
   and `torsion_positive` (see above).
 
 ## Differences from the paper
 
-The formalisation was written against earlier drafts of the paper with the same mathematical
+The formalization was written against earlier drafts of the paper with the same mathematical
 content, and was then checked against the paper. Beyond explicit constants, the
 differences are:
 
-* **Constants in Steps 1–3.** Recentring (`lem:recentre`) uses the factor `λ = 1/32`, because the Lean
+* **Constants in Steps 1–3.** Recentering (`lem:recentre`) uses the factor `λ = 1/32`, because the Lean
   inverse of the arclength map is built by Newton's method on `D(0, 3/64)`; the paper uses the
   argument principle on `D(0, 3/8)` and the factor `μ = 1/4`. Downstream constants change accordingly (slopes
   `λ²b`, the constant `192/λ³` in `lem:slopes` (ii)). The cells of `lem:cells` are time slabs of
@@ -328,7 +328,7 @@ differences are:
   τ > 0, and (F5) is used only in the form `K ≥ 1`.
 * **The proof of `thm:AN`.**
   * *Frame.* Lean builds `ψ = κ e^{iθ}` from the Frenet frame, rotated by an explicit angle `θ`
-    and normalised so that it is smooth (`BernFrame1.lean`). This uses κ > 0, which holds for an
+    and normalized so that it is smooth (`BernFrame1.lean`). This uses κ > 0, which holds for an
     `OmegaFlow`. The paper uses the Bishop frame and does not need κ > 0. The two give the same
     `ψ` in the gauge `ϖ(x₀, ·) = 0`.
   * *Recursions in place of closed formulas.* The coefficients `ς_m` come from the recursion
@@ -347,15 +347,15 @@ differences are:
   `thm:finite`). They follow the step structure of an earlier draft; the paper now writes these
   proofs as prose, in the same order.
 * **Notation.** A few comments use older names for symbols that the paper has since renamed:
-  the horizon `H₂` (now `𝔥`), the recentring factor `λ` (now `μ`), the total slope `B_n` (now `S_n`), `Â` (now `Â₂`), the window
+  the horizon `H₂` (now `𝔥`), the recentering factor `λ` (now `μ`), the total slope `B_n` (now `S_n`), `Â` (now `Â₂`), the window
   kernel `k` and error `E` of `lem:modelwindow` (now `𝒦` and `ℰ`), and the time radius `ρ` of
   `lem:fastrare` (now `r_0`). They also use older terms: a "fast opening" is now a *doubling* of
   the gap, a "flank" is now a *side* of the core, and an "up-crossing" is an *upcrossing*.
   Declaration names (`oneflank`, `model_flanks`, `fastrare`, `NormWindow.noopen`) keep the old
   terms.
 
-## Licence
+## License
 
 Copyright 2026 Gabriel Khan.
 
-Licensed under the Apache License, Version 2.0 (see `LICENSE`), the same licence as Mathlib.
+Licensed under the Apache License, Version 2.0 (see `LICENSE`), the same license as Mathlib.
