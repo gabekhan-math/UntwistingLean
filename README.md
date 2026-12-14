@@ -254,10 +254,10 @@ table gives that numbering.
 |---|---|---|---|---|
 | `def:window` (Definition 7.1), (W1)–(W4) | normalized window | `NormWindow` | `Window.lean` | |
 | `lem:scaling` (Lemma 7.2) | scaling | `Patch.window`, `FlowPatch.II_density` | `Scaling.lean`, `FlowScaling.lean` | |
-| `thm:windows` (Theorem 7.4) (a), `lem:arc` (Lemma C.2) | monotone arcs | `monotone_arc`, `arcs_meet_endpoint` | `MonotoneArc.lean` | count `1 + 2Â₂/b₀` (paper: at most `4Â₂/b₀`) |
-| `thm:windows` (Theorem 7.4) (b) | static bounds | `II_window_static`, `core_dissipation_window`, `NormWindow.centre_arc_dissipation` | `WindowII.lean`, `WindowCore.lean`, `CentreArc.lean` | |
-| `thm:windows` (Theorem 7.4) (c) | deficits are rare | `NormWindow.deficit_window` | `WindowDeficit.lean` | |
-| `thm:windows` (Theorem 7.4) (d) | trichotomy | `finite_window`, `trichotomy_all` | `FiniteWindow.lean`, `FlowCells2.lean` | |
+| `thm:windows` (Theorem 7.5) (a), `lem:arc` (Lemma C.2) | monotone arcs | `monotone_arc`, `arcs_meet_endpoint` | `MonotoneArc.lean` | count `1 + 2Â₂/b₀` (paper: at most `4Â₂/b₀`) |
+| `thm:windows` (Theorem 7.5) (b) | static bounds | `II_window_static`, `core_dissipation_window`, `NormWindow.centre_arc_dissipation` | `WindowII.lean`, `WindowCore.lean`, `CentreArc.lean` | |
+| `thm:windows` (Theorem 7.5) (c) | deficits are rare | `NormWindow.deficit_window` | `WindowDeficit.lean` | |
+| `thm:windows` (Theorem 7.5) (d) | trichotomy | `finite_window`, `trichotomy_all` | `FiniteWindow.lean`, `FlowCells2.lean` | |
 | `lem:recentre` (Lemma C.3) | recentering at a near-miss | `RecData.window`, `NormWindow.exists_recData`, `NormWindow.normal_form`, `RecData.pull_back` | `Recentre.lean` … `Recentre8.lean` | `λ = 1/32` (paper: `μ = 1/4`) |
 | `lem:lin` (Lemma C.4) | linearization, (NM₀) | `NormWindow.lin`, `NormWindow.min_persist`, `NormWindow.gap_full` | `WindowLin.lean`, `WindowMin.lean`, `WindowGap.lean` | at the center of a window |
 | `lem:parity` (Lemma C.5) | parity | `parity` | `Parity.lean` | |
