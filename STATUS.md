@@ -57,7 +57,7 @@ the correspondence is not word for word:
   conditions of `sec:ownlevel`, `P₃ ≥ J` and `N₀' ≥ 4P₁ + C`, hold for the Lean constants
   `P₁ = 42`, `P₂ = 16`, `P₃ = 3`, `N₀' = 198`.
 * `lem:arc` (d), `|q - q'| ≥ ℓ_q + ℓ_{q'}`, is `arcs_meet_endpoint`.
-* The horizon exponent is `C_* = P + C₀` (`sec:nmarcs`); Lean uses `C_* = 179 = P₁ + 137`.
+* The horizon exponent is `C_* = P + C_𝔥` (`sec:nmarcs`); Lean uses `C_* = 179 = P₁ + 137`.
 * `lem:hyst`: its first claim is `PatchChoice.hyst`. The consequence `m ≥ n_*` is not stated
   separately; `leftover_time` uses the bound on `κ` directly.
 * The examples in `lem:hermite` (`h₁ = -1`, `-√3`) are illustrative and not formalized.
