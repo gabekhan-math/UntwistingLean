@@ -2,7 +2,7 @@
 
 A Lean 4 formalization of the main argument of
 
-> Gabriel Khan, *Curve shortening flow untwists twisted curves* preprint (December 2026; arXiv link to follow).
+> Gabriel Khan, *Curve shortening flow untwists twisted curves*, preprint (December 2026), [arXiv:2612.26293](https://arxiv.org/abs/2612.26293).
 
 A closed curve in ℝ³ is *twisted* if its curvature κ and torsion τ are both positive everywhere.
 The paper proves that a closed twisted curve, evolving by curve shortening flow, forms an

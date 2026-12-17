@@ -1,7 +1,7 @@
 # Status
 
 Paper: Gabriel Khan, *Curve shortening flow untwists twisted curves*, preprint
-(December 2026; arXiv link to follow).
+(December 2026), [arXiv:2612.26293](https://arxiv.org/abs/2612.26293).
 Toolchain: Lean `v4.36.0`, Mathlib `v4.36.0`.
 
 ## Proved (no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`)
